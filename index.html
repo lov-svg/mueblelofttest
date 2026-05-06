@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#748139" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <!--
+      Title, description, robots, canonical and Open Graph / Twitter tags are
+      injected per-route by the <SEO /> component (react-helmet-async) at
+      runtime, and by the `seo-html` Supabase Edge Function for crawler-facing
+      routes (rewrites in vercel.json). Do NOT hardcode them here — that would
+      cause duplicate-content warnings when prerendering is enabled.
+    -->
+  </head>
+
+  <body>
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:system-ui,sans-serif">
+        <p style="font-size:1.5rem;margin-bottom:.75rem;font-weight:600">Mueble Loft</p>
+        <p>Mueble Loft México</p>
+        <p style="margin-top:1rem">
+          ¿Necesitas ayuda? Escríbenos a
+          <a href="mailto:hola@muebleloft.com">hola@muebleloft.com</a>
+          o por <a href="https://wa.me/523316233838">WhatsApp</a>.
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

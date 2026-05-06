@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mueble Loft Design System
+   Primary: olive green #748139
+   Neutrals: warm off-white, deep charcoal
+   Accents: cream / sand for warmth
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 40 33% 97%;          /* warm off-white #faf8f3 */
+    --foreground: 0 0% 10%;            /* near-black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Brand: olive green from logo */
+    --primary: 73 39% 36%;             /* #748139 */
+    --primary-foreground: 40 33% 97%;
+    --primary-glow: 73 39% 46%;
+    --primary-dark: 73 45% 24%;
+
+    --secondary: 36 30% 92%;           /* sand */
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 36 20% 94%;
+    --muted-foreground: 0 0% 38%;
+
+    --accent: 36 40% 88%;               /* cream accent */
+    --accent-foreground: 73 45% 24%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 55% 36%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 38 90% 50%;
+    --warning-foreground: 0 0% 12%;
+
+    --border: 36 18% 86%;
+    --input: 36 18% 86%;
+    --ring: 73 39% 36%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(73 45% 24%) 0%, hsl(73 39% 36%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(40 33% 97%) 0%, hsl(36 30% 92%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0) 40%, hsl(0 0% 0% / 0.55) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.04);
+    --shadow-card: 0 4px 16px -4px hsl(73 30% 20% / 0.08);
+    --shadow-elevated: 0 12px 32px -12px hsl(73 30% 20% / 0.18);
+    --shadow-glow: 0 0 40px hsl(73 39% 46% / 0.25);
+
+    /* Transitions */
+    --transition-base: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 0 0% 18%;
+    --sidebar-primary: 73 39% 36%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 36 30% 92%;
+    --sidebar-accent-foreground: 73 45% 24%;
+    --sidebar-border: 36 18% 86%;
+    --sidebar-ring: 73 39% 36%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 40 20% 95%;
+    --card: 0 0% 11%;
+    --card-foreground: 40 20% 95%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 73 45% 52%;
+    --primary-foreground: 0 0% 8%;
+    --primary-glow: 73 50% 60%;
+    --primary-dark: 73 45% 30%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 40 20% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 73 45% 65%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 73 45% 52%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 73 45% 52%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 73 45% 65%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 73 45% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .product-card-img {
+    @apply aspect-[4/5] w-full overflow-hidden bg-muted;
+  }
+
+  .product-card-img img {
+    @apply h-full w-full object-cover transition-transform duration-700;
+  }
+
+  .group:hover .product-card-img img {
+    @apply scale-105;
+  }
+
+  /* React Quill — match design system */
+  .quill-wrapper .ql-toolbar.ql-snow {
+    @apply rounded-t-md border-0 border-b bg-muted/40;
+    border-color: hsl(var(--border));
+  }
+  .quill-wrapper .ql-container.ql-snow {
+    @apply rounded-b-md border-0;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem;
+  }
+  .quill-wrapper .ql-editor {
+    min-height: 160px;
+    color: hsl(var(--foreground));
+  }
+  .quill-wrapper .ql-editor.ql-blank::before {
+    color: hsl(var(--muted-foreground));
+    font-style: normal;
+  }
+  .quill-wrapper .ql-snow .ql-stroke { stroke: hsl(var(--foreground)); }
+  .quill-wrapper .ql-snow .ql-fill { fill: hsl(var(--foreground)); }
+  .quill-wrapper .ql-snow .ql-picker { color: hsl(var(--foreground)); }
+}
+
+/* Force white background on product page (excluding footer) */
+body.product-page-white,
+body.product-page-white main,
+body.product-page-white header {
+  background-color: #ffffff !important;
+}
+body.product-page-white header {
+  background-image: none !important;
+  backdrop-filter: none !important;
+}

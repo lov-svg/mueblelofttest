@@ -1,0 +1,1 @@
+ALTER TABLE public.categories ADD COLUMN IF NOT EXISTS visible_in_nav boolean NOT NULL DEFAULT true;

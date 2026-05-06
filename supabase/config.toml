@@ -1,0 +1,22 @@
+project_id = "ophicensuzjeevtprrxw"
+
+[functions.send-order-emails]
+verify_jwt = false
+
+[functions.create-mp-preference]
+verify_jwt = false
+
+[functions.process-mp-payment]
+verify_jwt = false
+
+[functions.mp-public-key]
+verify_jwt = false
+
+[functions.mp-webhook]
+verify_jwt = false
+
+[functions.create-clip-checkout]
+verify_jwt = false
+
+[functions.clip-webhook]
+verify_jwt = false

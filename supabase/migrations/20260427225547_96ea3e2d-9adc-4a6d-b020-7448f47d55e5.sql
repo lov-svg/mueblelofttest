@@ -1,0 +1,1 @@
+ALTER TABLE public.media_assets ADD COLUMN IF NOT EXISTS original_filename text;
